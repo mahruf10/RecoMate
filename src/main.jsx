@@ -43,26 +43,26 @@ const router = createBrowserRouter([
       },{
         path:'myQueries',
         element:<MyQueries></MyQueries>,
-        // loader:()=>fetch('http://localhost:3000/queries')
+        // loader:()=>fetch('https://products-server-7wlabrzng-md-mahrufs-projects.vercel.app/queries')
       },{
         path:'addQueries',
         element:<AddQueries></AddQueries>
       },{
         path:'queries',
         element:<Queries></Queries>,
-        loader:()=>fetch('http://localhost:3000/queries')
+        loader:()=>fetch('https://products-server-7wlabrzng-md-mahrufs-projects.vercel.app/queries')
       },{
         path:'query/:id',
-        loader:({params})=>fetch(`http://localhost:3000/query/${params.id}`),
+        loader:({params})=>fetch(`https://products-server-7wlabrzng-md-mahrufs-projects.vercel.app/query/${params.id}`),
         element:<QueryDetails></QueryDetails>
       },{
         path:'myrecom',
         element:<MyRecommendation></MyRecommendation>,
-        loader:()=>fetch('http://localhost:3000/recommendations')
+        loader:()=>fetch('https://products-server-7wlabrzng-md-mahrufs-projects.vercel.app/recommendations')
       },{
         path:'recom_me',
         element:<Recommendationforme></Recommendationforme>,
-        loader:()=>fetch('http://localhost:3000/recommendations')
+        loader:()=>fetch('https://products-server-7wlabrzng-md-mahrufs-projects.vercel.app/recommendations')
       }
     ]
   },

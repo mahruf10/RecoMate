@@ -21,7 +21,7 @@ const AddQueries = () => {
 
 
 
-  axios.post('http://localhost:3000/queries', finalData)
+  axios.post('https://products-server-7wlabrzng-md-mahrufs-projects.vercel.app/queries', finalData)
     .then(res => console.log(res.data))
     .catch(err => console.log(err));
     form.reset()

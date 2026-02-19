@@ -16,7 +16,7 @@ const MyRecommendation = () => {
   );
 
   const handleDelete = (id) => {
-    axios.delete(`http://localhost:3000/recommendations/${id}`)
+    axios.delete(`https://products-server-7wlabrzng-md-mahrufs-projects.vercel.app/recommendations/${id}`)
       .then(res => {
         if (res.data.deletedCount > 0) {
           const remaining = finalData.filter(item => item._id !== id);

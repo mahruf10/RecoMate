@@ -23,7 +23,7 @@ const MyQueries = () => {
   useEffect(() => {
     if (!user?.email) return;
 
-    fetch(`http://localhost:3000/queries?email=${user.email}`)
+    fetch(`https://products-server-7wlabrzng-md-mahrufs-projects.vercel.app/queries?email=${user.email}`)
       .then(res => res.json())
       .then(data => {
         setQueries(data);
@@ -36,7 +36,7 @@ const MyQueries = () => {
 
   // Delete query
   const handleDelete = (id) => {
-    axios.delete(`http://localhost:3000/queries/${id}`)
+    axios.delete(`https://products-server-7wlabrzng-md-mahrufs-projects.vercel.app/queries/${id}`)
       .then(res => {
         if (res.data.deletedCount > 0) {
           setQueries(prev => prev.filter(item => item._id !== id));

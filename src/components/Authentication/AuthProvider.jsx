@@ -24,7 +24,7 @@ const AuthProvider = ({children}) => {
  
            if(currentUser.email){
           const User={email:currentUser.email}
-          axios.post('http://localhost:3000/jwt',User,{withCredentials:true})
+          axios.post('https://products-server-7wlabrzng-md-mahrufs-projects.vercel.app/jwt',User,{withCredentials:true})
           .then(res=>{
             console.log('logged in',res.data);
             setloading(false)

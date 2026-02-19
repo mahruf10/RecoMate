@@ -2,14 +2,15 @@ import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { FaStar } from "react-icons/fa6";
 import { IoMdCart } from "react-icons/io";
+import axios from 'axios';
 const Products = () => {
     const [products,setproducts]=useState([])
     const {category}=useParams()
 
     useEffect(()=>{
-        fetch('http://localhost:3000/products')
-        .then(res=>res.json())
-        .then(data=>setproducts(data))
+        axios.get('https://products-server-7wlabrzng-md-mahrufs-projects.vercel.app/products',{withCredentials:true})
+        // .then(res=>res.json())
+        .then(res=>setproducts(res.data))
     },[])
     const filterProducts=products.filter(product=>product.category===category)
     return (

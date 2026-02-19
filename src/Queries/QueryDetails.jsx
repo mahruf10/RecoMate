@@ -24,7 +24,7 @@ const QueryDetails = () => {
 
     }
     // console.log(finalquery);
-    axios.post('http://localhost:3000/recommendations',finalquery)
+    axios.post('https://products-server-7wlabrzng-md-mahrufs-projects.vercel.app/recommendations',finalquery)
     .then(res=>console.log(res.data))
     form.reset()
     }

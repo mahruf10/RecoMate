@@ -1,5 +1,5 @@
 import React, { useContext } from 'react';
-import { NavLink, useNavigate } from 'react-router-dom';
+import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import loginanimation from "../../assets/login.json";
 import Lottie from 'lottie-react';
 import { AuthContext } from './AuthProvider';
@@ -8,6 +8,9 @@ import Swal from 'sweetalert2';
 const Login = () => {
   const Navigate=useNavigate()
   const {login}=useContext(AuthContext)
+  const location=useLocation()
+  const from=location?.state.pathname || '/'
+  console.log(from)
   const handleform=(e)=>{
     e.preventDefault()
     const form=e.target 
@@ -20,7 +23,7 @@ const Login = () => {
   icon: "success",
   draggable: true
 });
-      Navigate('/')
+      Navigate(from)
     })
     .catch(error=>console.log(error.message))
 

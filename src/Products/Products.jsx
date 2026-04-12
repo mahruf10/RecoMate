@@ -8,7 +8,7 @@ const Products = () => {
     const {category}=useParams()
 
     useEffect(()=>{
-        axios.get('https://products-server-7wlabrzng-md-mahrufs-projects.vercel.app/products',{withCredentials:true})
+        axios.get('https://products-server-ruby.vercel.app/products')
         // .then(res=>res.json())
         .then(res=>setproducts(res.data))
     },[])

@@ -15,8 +15,8 @@ const Queries = () => {
       alt="products" />
   </figure>
   <div className="card-body">
-    <h2 className="card-title">{item.productName}</h2>
-    <p>{item.reason}</p>
+    <h2 className="card-title">{item.querytitle}</h2>
+    <p><span className='text-[18px] text-red-400'>Reason: </span>{item.reason}</p>
    
     <div className="card-actions items-center">
       <p className='badge badge-dash badge-secondary'>recommendationCount: <span className='text-green-600  font-bold'> {item.recommendationCount} </span></p>

@@ -19,6 +19,7 @@ import Queries from './Queries/Queries.jsx';
 import QueryDetails from './Queries/QueryDetails.jsx';
 import MyRecommendation from './Recommendation/MyRecommendation.jsx';
 import Recommendationforme from './Recommendation/Recommendationforme.jsx';
+import SecretRoute from './components/Authentication/SecretRoute.jsx';
 const router = createBrowserRouter([
   {
     path: "/",
@@ -43,26 +44,26 @@ const router = createBrowserRouter([
       },{
         path:'myQueries',
         element:<MyQueries></MyQueries>,
-        // loader:()=>fetch('https://products-server-7wlabrzng-md-mahrufs-projects.vercel.app/queries')
+        // loader:()=>fetch('https://products-server-ruby.vercel.app/queries')
       },{
         path:'addQueries',
         element:<AddQueries></AddQueries>
       },{
         path:'queries',
         element:<Queries></Queries>,
-        loader:()=>fetch('https://products-server-7wlabrzng-md-mahrufs-projects.vercel.app/queries')
+        loader:()=>fetch('https://products-server-ruby.vercel.app/queries')
       },{
         path:'query/:id',
-        loader:({params})=>fetch(`https://products-server-7wlabrzng-md-mahrufs-projects.vercel.app/query/${params.id}`),
-        element:<QueryDetails></QueryDetails>
+        loader:({params})=>fetch(`https://products-server-ruby.vercel.app/query/${params.id}`),
+        element:<SecretRoute> <QueryDetails></QueryDetails> </SecretRoute>  
       },{
         path:'myrecom',
         element:<MyRecommendation></MyRecommendation>,
-        loader:()=>fetch('https://products-server-7wlabrzng-md-mahrufs-projects.vercel.app/recommendations')
+        loader:()=>fetch('https://products-server-ruby.vercel.app/recommendations')
       },{
         path:'recom_me',
         element:<Recommendationforme></Recommendationforme>,
-        loader:()=>fetch('https://products-server-7wlabrzng-md-mahrufs-projects.vercel.app/recommendations')
+        loader:()=>fetch('https://products-server-ruby.vercel.app/recommendations')
       }
     ]
   },

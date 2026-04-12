@@ -23,7 +23,7 @@ const MyQueries = () => {
   useEffect(() => {
     if (!user?.email) return;
 
-    fetch(`https://products-server-7wlabrzng-md-mahrufs-projects.vercel.app/queries?email=${user.email}`)
+    fetch(`https://products-server-ruby.vercel.app/queries?email=${user.email}`)
       .then(res => res.json())
       .then(data => {
         setQueries(data);
@@ -36,7 +36,7 @@ const MyQueries = () => {
 
   // Delete query
   const handleDelete = (id) => {
-    axios.delete(`https://products-server-7wlabrzng-md-mahrufs-projects.vercel.app/queries/${id}`)
+    axios.delete(`https://products-server-ruby.vercel.app/queries/${id}`)
       .then(res => {
         if (res.data.deletedCount > 0) {
           setQueries(prev => prev.filter(item => item._id !== id));
@@ -97,8 +97,8 @@ const MyQueries = () => {
               <div className="card-body p-4">
                 <h2 className="card-title text-lg">{item.productName}</h2>
                 <span className="badge badge-outline badge-secondary w-fit">{item.productBrand}</span>
-                <h3 className="mt-2 font-semibold text-gray-700">{item.querytitle}</h3>
-                <p className="text-sm text-gray-600 line-clamp-2">{item.reason}</p>
+                <h3 className="mt-2 font-semibold text-2xl">{item.querytitle}</h3>
+                <p className="text-sm text-white line-clamp-2">{item.reason}</p>
                 <p className="mt-2 text-xs text-gray-400">Posted on {item.createdAt}</p>
                 <div className="card-actions justify-between mt-4">
                   <NavLink to={`/query/${item._id}`}>

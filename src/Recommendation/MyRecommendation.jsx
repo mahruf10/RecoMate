@@ -16,7 +16,7 @@ const MyRecommendation = () => {
   );
 
   const handleDelete = (id) => {
-    axios.delete(`https://products-server-7wlabrzng-md-mahrufs-projects.vercel.app/recommendations/${id}`)
+    axios.delete(`https://products-server-ruby.vercel.app/recommendations/${id}`)
       .then(res => {
         if (res.data.deletedCount > 0) {
           const remaining = finalData.filter(item => item._id !== id);
@@ -44,10 +44,10 @@ const MyRecommendation = () => {
               <tr>
                 <th className="py-3 px-4">#</th>
                 <th className="py-3 px-4">Product</th>
-                <th className="py-3 px-4">Query Title</th>
+               
                 <th className="py-3 px-4">Recommendation Title</th>
                 <th className="py-3 px-4">Reason</th>
-                <th className="py-3 px-4">Recommended To</th>
+               
                 <th className="py-3 px-4">Date</th>
                 <th className="py-3 px-4">Action</th>
               </tr>
@@ -70,10 +70,10 @@ const MyRecommendation = () => {
                     <span className="font-medium text-gray-700">{item.recom_productName}</span>
                   </td>
 
-                  <td className="py-3 px-4 text-gray-700">{item.QueryTitle}</td>
-                  <td className="py-3 px-4 font-semibold text-indigo-600">{item.recom_title}</td>
+                  
+                  <td className="py-3 px-4  font-semibold text-indigo-600"><span className='md:ml-15'> {item.recom_title} </span></td>
                   <td className="py-3 px-4 text-gray-700 ">{item.recom_reason}</td>
-                  <td className="py-3 px-4 text-gray-700">{item.userEmail}</td>
+                
                   <td className="py-3 px-4 text-gray-700">{item.currentTime}</td>
                   <td className="py-3 px-4  text-center">
                     <button

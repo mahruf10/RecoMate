@@ -1,6 +1,7 @@
 import React, { useContext } from 'react';
 import { AuthContext } from '../components/Authentication/AuthProvider';
 import axios from 'axios';
+import Swal from 'sweetalert2';
 const AddQueries = () => {
     const {user}=useContext(AuthContext)
    const handleform = (e) => {
@@ -21,10 +22,19 @@ const AddQueries = () => {
 
 
 
-  axios.post('https://products-server-7wlabrzng-md-mahrufs-projects.vercel.app/queries', finalData)
-    .then(res => console.log(res.data))
+  axios.post('https://products-server-ruby.vercel.app/queries', finalData)
+    .then(res => {
+      console.log(res.data)
+    Swal.fire({
+                      title: 'Your Query has been added',
+                      icon: "success",
+                      draggable: true
+                    });
+
+    })
     .catch(err => console.log(err));
     form.reset()
+
 };
 
     return (

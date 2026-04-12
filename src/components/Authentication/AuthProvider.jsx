@@ -19,15 +19,16 @@ const AuthProvider = ({children}) => {
     }
     useEffect(()=>{
         const unsubscribe=onAuthStateChanged(auth,currentUser=>{
-            setuser(currentUser)
-            
- 
-           if(currentUser.email){
-          const User={email:currentUser.email}
-          axios.post('https://products-server-7wlabrzng-md-mahrufs-projects.vercel.app/jwt',User,{withCredentials:true})
+            console.log(currentUser)
+             setuser(currentUser)
+             setloading(false)
+           if(currentUser?.email){
+          const User={email:currentUser?.email}
+          axios.post('https://products-server-ruby.vercel.app/jwt',User,{withCredentials:true})
           .then(res=>{
             console.log('logged in',res.data);
-            setloading(false)
+            
+           
           })
            }
         })
